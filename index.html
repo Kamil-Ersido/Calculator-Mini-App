@@ -7,34 +7,103 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div id="calculator">
-      <input type="text" id="display" readonly />
-      <div class="buttons">
-        <button class="btn-clear" onclick="clearDisplay()">C</button>
-        <button class="btn-del" onclick="deleteLast()">DEL</button>
-        <button class="btn-operator" onclick="appendValue('%')">%</button>
-        <button class="btn-operator" onclick="appendValue('/')">/</button>
+    <main id="calculator" aria-label="Calculator">
+      <header class="calculator-header">
+        <label for="display" class="sr-only">Calculator display</label>
+        <input type="text" id="display" readonly />
+      </header>
 
-        <button onclick="appendValue('7')">7</button>
-        <button onclick="appendValue('8')">8</button>
-        <button onclick="appendValue('9')">9</button>
-        <button class="btn-operator" onclick="appendValue('*')">*</button>
+      <section class="buttons" aria-label="Calculator keypad">
+        <button type="button" class="btn-clear" onclick="clearDisplay()">
+          C
+        </button>
+        <button
+          type="button"
+          class="btn-del"
+          onclick="deleteLast()"
+          aria-label="Delete last character"
+        >
+          DEL
+        </button>
+        <button
+          type="button"
+          class="btn-operator"
+          onclick="appendValue('%')"
+          aria-label="Modulo"
+        >
+          %
+        </button>
+        <button
+          type="button"
+          class="btn-operator"
+          onclick="appendValue('/')"
+          aria-label="Divide"
+        >
+          /
+        </button>
 
-        <button onclick="appendValue('4')">4</button>
-        <button onclick="appendValue('5')">5</button>
-        <button onclick="appendValue('6')">6</button>
-        <button class="btn-operator" onclick="appendValue('-')">-</button>
+        <button type="button" onclick="appendValue('7')">7</button>
+        <button type="button" onclick="appendValue('8')">8</button>
+        <button type="button" onclick="appendValue('9')">9</button>
+        <button
+          type="button"
+          class="btn-operator"
+          onclick="appendValue('*')"
+          aria-label="Multiply"
+        >
+          *
+        </button>
 
-        <button onclick="appendValue('1')">1</button>
-        <button onclick="appendValue('2')">2</button>
-        <button onclick="appendValue('3')">3</button>
-        <button class="btn-operator" onclick="appendValue('+')">+</button>
+        <button type="button" onclick="appendValue('4')">4</button>
+        <button type="button" onclick="appendValue('5')">5</button>
+        <button type="button" onclick="appendValue('6')">6</button>
+        <button
+          type="button"
+          class="btn-operator"
+          onclick="appendValue('-')"
+          aria-label="Subtract"
+        >
+          -
+        </button>
 
-        <button onclick="appendValue('0')">0</button>
-        <button onclick="appendValue('.')">.</button>
-        <button class="btn-equals" onclick="calculate()">=</button>
-      </div>
-    </div>
+        <button type="button" onclick="appendValue('1')">1</button>
+        <button type="button" onclick="appendValue('2')">2</button>
+        <button type="button" onclick="appendValue('3')">3</button>
+        <button
+          type="button"
+          class="btn-operator"
+          onclick="appendValue('+')"
+          aria-label="Add"
+        >
+          +
+        </button>
+
+        <button type="button" onclick="appendValue('0')">0</button>
+        <button
+          type="button"
+          onclick="appendValue('.')"
+          aria-label="Decimal point"
+        >
+          .
+        </button>
+        <button
+          type="button"
+          class="btn-equals"
+          onclick="calculate()"
+          aria-label="Equals"
+        >
+          =
+        </button>
+      </section>
+
+      <footer class="calculator-footer">
+        <p>% = Remainder &bull; DEL = Backspace</p>
+      </footer>
+    </main>
+
+    <footer class="page-footer">
+      <p>Calculator Mini App &copy; <span id="year">2026</span> Kamil Ersido</p>
+    </footer>
 
     <script src="script.js"></script>
   </body>
